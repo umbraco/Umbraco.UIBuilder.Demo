@@ -44,13 +44,13 @@ namespace Umbraco.UIBuilder.Demo
                             .AddSearchableProperty(c => c.Email)
                             .AddFilterableProperty(c => c.Email)
                             .AddFilterableProperty(c => c.Status)
-                            // Options come from a filter options builder
+                            // Options come from an async options builder
                             .AddFilterableProperty(c => c.DateCreated, filterConfig => filterConfig
                                 .SetLabel("Posted")
                                 .SetOptionsBuilder<CommentPostedFilterOptions>())
                             .AddCard("Pending Comments", "icon-chat", x => x.Status == CommentStatus.Pending).SetColor("orange")
                             .AddCard("Total Comments", "icon-chat", x => x.Status == CommentStatus.Pending || x.Status == CommentStatus.Approved || x.Status == CommentStatus.Rejected)
-                            // A custom card class that works out its own value
+                            // A custom card class that works out its value asynchronously
                             .AddCard<CommentsThisWeekCard>()
                             .SetDataViewsBuilder<CommentStatusDataViewsBuilder>()
                             .AddAction<ChangeStatusAction>()
@@ -192,7 +192,8 @@ namespace Umbraco.UIBuilder.Demo
 
                 cfg.WithSection(Constants.Applications.Content, withSectionConfig => withSectionConfig
 
-                    .AddDashboard("Pending Comments", dashboardConfig => dashboardConfig
+                    // Positioned before Umbraco's Redirect URL Management dashboard
+                    .AddDashboardBefore("contentRedirectManager", "Pending Comments", dashboardConfig => dashboardConfig
                         .SetCollection<Comment>(x => x.Id, "Comment", "Comments", "A collection of comments", "icon-chat", "icon-chat", collectionConfig => collectionConfig
                             .SetAlias("pendingComments") // All collection aliases must be globally unique
                             .SetNameProperty(c => c.Name)

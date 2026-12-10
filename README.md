@@ -16,8 +16,8 @@ A custom section, added after Media.
 
 - **Summary dashboard**: the section's landing page shows cards for Comments, Authors and Topics, each with an item count and shortcuts to create or list items.
 - **Comments**: every comment, whichever post it's on.
-  - Search by email, and filter by email, status or when it was posted (the "Posted" options come from a filter options builder).
-  - Cards at the top count comments posted this week (a custom card class), pending comments and all comments.
+  - Search by email, and filter by email, status or when it was posted (the "Posted" options come from an async options builder).
+  - Cards at the top count comments posted this week (a custom card class that works out its value asynchronously), pending comments and all comments.
   - A data view switches between statuses.
   - Actions: **Change Status** (a custom action with its own settings form), plus CSV **Export** and **Import**.
   - The editor has a **Moderation** sidebar with the status and a read-only posted date. The posted date is hidden when creating a comment.
@@ -30,7 +30,7 @@ A custom section, added after Media.
 
 ### Content section
 
-- **Pending Comments dashboard**: a filtered list of comments waiting for approval, with the Change Status action, for quick moderation.
+- **Pending Comments dashboard**: a filtered list of comments waiting for approval, with the Change Status action, for quick moderation. It is positioned before Umbraco's Redirect URL Management dashboard.
 - **Comments context app**: on a blog post, a Comments tab shows only that post's comments.
 - **Author Picker**: blog posts pick their author with the UI Builder entity picker. Templates read it as a typed `IEnumerable<Author>`.
 
@@ -51,7 +51,7 @@ A custom section, added after Media.
 | Custom section, tree and summary dashboard | Repositories section |
 | Tree folders | Settings folder |
 | List views, search, filters, cards, data views | Comments |
-| Filter options builders and custom cards | Comments "Posted" filter and "Posted This Week" card |
+| Async filter options and custom async cards | Comments "Posted" filter and "Posted This Week" card |
 | Custom action with a settings form | Change Status |
 | CSV export and import actions | Comments |
 | Editor tabs, fieldsets and sidebars | Comment editor |
@@ -62,7 +62,7 @@ A custom section, added after Media.
 | Related collections (many-to-many) | Author topics |
 | Read-only collections | Moderation Log |
 | Entity picker property editor | Blog post author, reply author |
-| Dashboards and context apps | Content and Members sections |
+| Dashboards (including positioning) and context apps | Content and Members sections |
 | Repository API from views and actions | Blog post template, Change Status |
 | Entity save and delete notifications | `Events/` |
 

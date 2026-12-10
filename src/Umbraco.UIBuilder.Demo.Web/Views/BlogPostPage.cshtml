@@ -16,9 +16,9 @@
 	var topics = new List<Topic>();
 	if (author != null)
 	{
-		var relationsOp = repoFactory.GetRepository<Author, int>("authors").GetRelationsByParentId(author.Id, "authorTopics");
+		var relationsOp = await repoFactory.GetRepository<Author, int>("authors").GetRelationsByParentIdAsync(author.Id, "authorTopics");
 		var topicIds = relationsOp.Success ? relationsOp.Model.Cast<AuthorTopic>().Select(x => x.TopicId).ToList() : new List<int>();
-		var topicsOp = repoFactory.GetRepository<Topic, int>("topics").GetAll(x => topicIds.Contains(x.Id), x => x.Name);
+		var topicsOp = await repoFactory.GetRepository<Topic, int>("topics").GetAllAsync(x => topicIds.Contains(x.Id), x => x.Name);
 		if (topicsOp.Success)
 		{
 			topics = topicsOp.Model.ToList();
@@ -93,7 +93,7 @@
 @{
 	var repo = repoFactory.GetRepository<Comment, int>("comments");
 	var replyRepo = repoFactory.GetRepository<CommentReply, int>();
-	var commentsOp = repo.GetAll(x => x.NodeUdi == nodeUdi && x.Status == CommentStatus.Approved,
+	var commentsOp = await repo.GetAllAsync(x => x.NodeUdi == nodeUdi && x.Status == CommentStatus.Approved,
 		x => x.DateCreated, 
 		SortDirection.Descending);
 	
@@ -101,7 +101,7 @@
 	{
 		var comments = commentsOp.Model.ToList();
 		var commentIds = comments.Select(x => x.Id).ToList();
-		var repliesOp = replyRepo.GetAll(x => commentIds.Contains(x.CommentId), x => x.DateCreated, SortDirection.Ascending);
+		var repliesOp = await replyRepo.GetAllAsync(x => commentIds.Contains(x.CommentId), x => x.DateCreated, SortDirection.Ascending);
 		var replies = repliesOp.Success ? repliesOp.Model.ToLookup(x => x.CommentId) : Enumerable.Empty<CommentReply>().ToLookup(x => x.CommentId);
 		if (comments.Count > 0)
 		{

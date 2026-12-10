@@ -1,12 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
+        <!-- Works around a static web assets compression failure ("Endpoints not found for related asset")
+             with SDK 11.0.100 and Umbraco.Cms.StaticAssets 19.0.0 (rc1 to final). Recheck on the next CMS or SDK release. -->
+        <CompressionEnabled>false</CompressionEnabled>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Umbraco.Cms" Version="18.3.1" />
-        <PackageReference Include="Umbraco.UIBuilder" Version="18.1.2" />
+        <PackageReference Include="Umbraco.Cms" Version="19.0.0" />
+        <PackageReference Include="Umbraco.UIBuilder" Version="19.0.0" />
     </ItemGroup>
   
   <ItemGroup> 

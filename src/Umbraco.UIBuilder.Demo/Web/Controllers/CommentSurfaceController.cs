@@ -52,7 +52,7 @@ namespace Umbraco.UIBuilder.Demo.Web.Controllers
                     MemberId = member != null && int.TryParse(member.Id, out var memberId) ? memberId : 0
                 };
 
-                repo.Save(comment);
+                await repo.SaveAsync(comment);
 
                 TempData["CommentStatus"] = "submitted";
 
